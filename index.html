@@ -1,322 +1,413 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Murder Can't Be Justified | हत्या को कभी जायज़ नहीं ठहराया जा सकता</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        display: ['"Playfair Display"', '"Cormorant Garamond"', '"Tiro Devanagari Hindi"', 'Georgia', 'serif'],
-                        serif: ['"Lora"', '"Noto Serif Devanagari"', 'Georgia', 'serif'],
-                        hindi: ['"Noto Serif Devanagari"', '"Tiro Devanagari Hindi"', 'serif'],
-                        sans: ['"Inter"', '"Noto Serif Devanagari"', 'system-ui', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        :root {
-            --bg-primary: #0b0c10;
-            --bg-secondary: #13151c;
-            --bg-card: #191c26;
-            --text-primary: #eef0f4;
-            --text-secondary: #a3aab9;
-            --text-muted: #6c7382;
-            --accent: #d97706;
-            --accent-light: #f59e0b;
-            --accent-soft: rgba(217, 119, 6, 0.14);
-            --border-color: rgba(255, 255, 255, 0.09);
-            --article-size: 1.15rem;
-            --article-leading: 1.9;
-            --article-font: 'Lora', 'Noto Serif Devanagari', Georgia, serif;
-        }
-
-        [data-theme="sepia"] {
-            --bg-primary: #f6efe2;
-            --bg-secondary: #ede2cf;
-            --bg-card: #e5d7be;
-            --text-primary: #2a2117;
-            --text-secondary: #564736;
-            --text-muted: #82705a;
-            --accent: #9a3412;
-            --accent-light: #c2410c;
-            --accent-soft: rgba(154, 52, 18, 0.12);
-            --border-color: rgba(42, 33, 23, 0.13);
-        }
-
-        [data-theme="light"] {
-            --bg-primary: #fafafa;
-            --bg-secondary: #f1f3f5;
-            --bg-card: #ffffff;
-            --text-primary: #111827;
-            --text-secondary: #4b5563;
-            --text-muted: #9ca3af;
-            --accent: #b45309;
-            --accent-light: #d97706;
-            --accent-soft: rgba(180, 83, 9, 0.1);
-            --border-color: rgba(17, 24, 39, 0.1);
-        }
-
-        body {
-            background-color: var(--bg-primary);
-            color: var(--text-primary);
-            transition: background-color 0.35s ease, color 0.35s ease;
-            overflow-x: hidden;
-        }
-
-        .surface-secondary { background-color: var(--bg-secondary); border-color: var(--border-color); }
-        .surface-card { background-color: var(--bg-card); border-color: var(--border-color); }
-        .text-themed-secondary { color: var(--text-secondary); }
-        .text-themed-muted { color: var(--text-muted); }
-        .border-themed { border-color: var(--border-color); }
-        .accent-text { color: var(--accent); }
-        .accent-bg-soft { background-color: var(--accent-soft); }
-
-        .article-body {
-            font-family: var(--article-font);
-            font-size: var(--article-size);
-            line-height: var(--article-leading);
-        }
-
-        .article-body p { margin-bottom: 1.55em; }
-
-        .drop-cap::first-letter {
-            float: left;
-            font-family: 'Playfair Display', 'Tiro Devanagari Hindi', Georgia, serif;
-            font-size: 4.1rem;
-            line-height: 0.85;
-            padding-top: 0.1rem;
-            padding-right: 0.75rem;
-            padding-bottom: 0.1rem;
-            font-weight: 700;
-            color: var(--accent);
-        }
-
-        /* Language Display States */
-        body[data-lang="en"] .lang-hi { display: none !important; }
-        body[data-lang="hi"] .lang-en { display: none !important; }
-        body[data-lang="bi"] .lang-en,
-        body[data-lang="bi"] .lang-hi { display: block; }
-        body[data-lang="bi"] span.lang-en,
-        body[data-lang="bi"] span.lang-hi { display: inline; }
-
-        body[data-lang="bi"] .bilingual-pair .lang-hi {
-            margin-top: 0.65rem;
-            padding-left: 0.9rem;
-            border-left: 2px solid rgba(217, 119, 6, 0.45);
-            color: var(--text-secondary);
-            font-size: 0.96em;
-        }
-
-        .editorial-figure {
-            position: relative;
-            overflow: hidden;
-            border-radius: 1.5rem;
-            border: 1px solid var(--border-color);
-            background: linear-gradient(145deg, #161923, #0e1016);
-        }
-
-        .editorial-figure img {
-            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .editorial-figure:hover img {
-            transform: scale(1.03);
-        }
-
-        ::-webkit-scrollbar { width: 7px; height: 7px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.3); border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, 0.5); }
-
-        @keyframes pulseGlow {
-            0%, 100% { opacity: 0.7; }
-            50% { opacity: 1; }
-        }
-        .ai-pulse { animation: pulseGlow 2.4s infinite ease-in-out; }
-
-        @keyframes slowFloat {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
-        }
-        .float-slow { animation: slowFloat 6s ease-in-out infinite; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Murder Can't Be Justified | हत्या को कभी जायज़ नहीं ठहराया जा सकता</title>
+<style>
+  :root {
+    --bg: #0c0d10;
+    --surface: #15171e;
+    --surface-2: #1d2029;
+    --text: #eceef2;
+    --muted: #9ca3af;
+    --accent: #e11d48;
+    --accent-soft: rgba(225, 29, 72, 0.15);
+    --gold: #f59e0b;
+    --border: #2a2e39;
+    --font-size: 18px;
+  }
+  body.theme-sepia {
+    --bg: #f4ecd8;
+    --surface: #ebe0c5;
+    --surface-2: #e2d4b3;
+    --text: #2c241b;
+    --muted: #5c4f42;
+    --accent: #b91c1c;
+    --accent-soft: rgba(185, 28, 28, 0.12);
+    --gold: #b45309;
+    --border: #d1c29f;
+  }
+  body.theme-light {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #dc2626;
+    --accent-soft: rgba(220, 38, 38, 0.1);
+    --gold: #d97706;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', Roboto, Noto Sans Devanagari, sans-serif;
+    font-size: var(--font-size);
+    line-height: 1.75;
+    transition: background 0.3s, color 0.3s;
+  }
+  /* Progress Bar */
+  #progress {
+    position: fixed; top: 0; left: 0; height: 4px; width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    z-index: 1000;
+  }
+  /* Top Navbar */
+  header {
+    position: sticky; top: 0; z-index: 900;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex; flex-wrap: wrap; gap: 10px;
+    align-items: center; justify-content: space-between;
+  }
+  .brand { font-weight: 800; font-size: 1rem; color: var(--accent); letter-spacing: 0.5px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  button {
+    background: var(--surface-2); color: var(--text);
+    border: 1px solid var(--border);
+    padding: 6px 11px; border-radius: 8px;
+    font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    transition: 0.2s;
+  }
+  button:hover, button.active {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+  }
+  /* Hero Section */
+  .hero {
+    max-width: 900px; margin: 0 auto;
+    padding: 48px 20px 32px; text-align: center;
+  }
+  .badge {
+    display: inline-block; padding: 5px 14px; border-radius: 99px;
+    background: var(--accent-soft); color: var(--accent);
+    font-size: 0.8rem; font-weight: 700; margin-bottom: 16px;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 5vw, 3.1rem);
+    line-height: 1.2; font-weight: 900; margin-bottom: 16px;
+  }
+  .subtitle {
+    color: var(--muted); font-size: 1.05rem; max-width: 720px; margin: 0 auto 24px;
+  }
+  .hero-svg {
+    max-width: 320px; margin: 16px auto; display: block;
+  }
+  /* Container */
+  main { max-width: 840px; margin: 0 auto; padding: 10px 20px 90px; }
+  section.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px 22px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  }
+  .ch-tag {
+    color: var(--gold); font-size: 0.8rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;
+  }
+  h2 { font-size: 1.5rem; margin-bottom: 14px; line-height: 1.3; }
+  p { margin-bottom: 14px; }
+  .hi-block {
+    color: var(--text);
+    border-left: 3px solid var(--gold);
+    padding-left: 14px;
+    margin-top: 10px;
+  }
+  /* Language Modes */
+  body.lang-en .hi-text { display: none; }
+  body.lang-hi .en-text { display: none; }
+  body.lang-bi .hi-text {
+    display: block; border-left: 3px solid var(--gold);
+    padding-left: 12px; margin-top: 8px; opacity: 0.92;
+  }
+  /* Quote Box */
+  blockquote {
+    background: var(--surface-2);
+    border-left: 4px solid var(--accent);
+    padding: 16px 18px; border-radius: 0 12px 12px 0;
+    margin: 18px 0; font-style: italic;
+  }
+  /* Sher & Nazm Section */
+  .sher-card {
+    background: linear-gradient(135deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--gold);
+    border-radius: 14px; padding: 20px; margin-bottom: 16px;
+    text-align: center;
+  }
+  .sher-deva { font-size: 1.25rem; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
+  .sher-roman { font-style: italic; color: var(--text); margin-bottom: 6px; }
+  .sher-en { font-size: 0.9rem; color: var(--muted); }
+  /* Case Study Tabs */
+  .case-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .case-box {
+    background: var(--surface-2); padding: 18px; border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  /* Interactive AI Panel */
+  .ai-box {
+    border: 2px solid var(--accent);
+    background: var(--surface);
+    border-radius: 16px; padding: 22px; margin-bottom: 28px;
+  }
+  .chat-log {
+    max-height: 280px; overflow-y: auto;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px; margin: 14px 0;
+  }
+  .msg { margin-bottom: 12px; padding: 10px 14px; border-radius: 10px; font-size: 0.95rem; }
+  .msg.user { background: var(--accent); color: #fff; margin-left: 15%; }
+  .msg.ai { background: var(--surface-2); border: 1px solid var(--border); margin-right: 10%; }
+  .input-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  input[type="text"] {
+    flex: 1; min-width: 200px; padding: 10px 14px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    font-size: 0.95rem;
+  }
+  /* Quiz */
+  .quiz-opt {
+    display: block; width: 100%; text-align: left;
+    margin-bottom: 8px; padding: 10px 14px;
+  }
+  .quiz-opt.correct { background: #15803d; color: #fff; border-color: #15803d; }
+  .quiz-opt.wrong { background: #b91c1c; color: #fff; border-color: #b91c1c; }
+  /* Floating Audio Bar */
+  .audio-bar {
+    position: fixed; bottom: 14px; right: 14px; z-index: 950;
+    background: var(--surface); border: 1px solid var(--accent);
+    padding: 8px 14px; border-radius: 99px;
+    display: flex; gap: 8px; align-items: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  }
+</style>
 </head>
-<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200" data-theme="dark" data-lang="en">
+<body class="lang-bi">
 
-    <!-- Top Reading Progress Bar -->
-    <div class="fixed top-0 left-0 right-0 h-1 z-50 bg-transparent no-print">
-        <div id="readingProgress" class="h-full bg-gradient-to-r from-amber-600 via-amber-500 to-orange-400 transition-all duration-150" style="width: 0%;"></div>
+<div id="progress"></div>
+
+<header>
+  <div class="brand">⚖️ SANCTITY OF LIFE | न्याय एवं जीवन</div>
+  <div class="controls">
+    <button onclick="setLang('en')" id="btn-en">English</button>
+    <button onclick="setLang('hi')" id="btn-hi">हिंदी</button>
+    <button onclick="setLang('bi')" id="btn-bi" class="active">Bilingual</button>
+    <button onclick="setTheme('dark')">Dark</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Light</button>
+    <button onclick="changeFont(1)">A+</button>
+    <button onclick="changeFont(-1)">A-</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="badge">PHILOSOPHICAL & CONSTITUTIONAL MONOGRAPH • 2026</div>
+  <h1>
+    <span class="en-text">Murder Can't Be Justified</span>
+    <span class="hi-text" style="border:none;padding:0;color:var(--gold);">हत्या को कभी जायज़ नहीं ठहराया जा सकता</span>
+  </h1>
+  <p class="subtitle">
+    <span class="en-text">An exhaustive inquiry into human dignity, the boundary between justice and vengeance, Article 21 of the Constitution, and the irreversible tragedy of taking a life.</span>
+    <span class="hi-text" style="border:none;padding:0;">मानव गरिमा, न्याय और प्रतिशोध की सीमा रेखा, संविधान के अनुच्छेद 21, और किसी जीवन को छीन लेने की अपूरणीय त्रासदी पर एक गहन दार्शनिक एवं कानूनी विमर्श।</span>
+  </p>
+
+  <!-- Custom SVG Illustration: Scales of Constitutional Light -->
+  <svg class="hero-svg" viewBox="0 0 300 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="150" cy="75" r="65" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <line x1="150" y1="20" x2="150" y2="130" stroke="#f59e0b" stroke-width="3"/>
+    <line x1="70" y1="48" x2="230" y2="48" stroke="#f59e0b" stroke-width="3"/>
+    <path d="M70 48 L50 92 L90 92 Z" stroke="#eceef2" stroke-width="2" fill="rgba(225,29,72,0.2)"/>
+    <path d="M230 48 L210 92 L250 92 Z" stroke="#eceef2" stroke-width="2" fill="rgba(245,158,11,0.2)"/>
+    <rect x="115" y="128" width="70" height="8" rx="4" fill="#e11d48"/>
+    <circle cx="150" cy="20" r="6" fill="#e11d48"/>
+  </svg>
+</div>
+
+<main>
+  <!-- CHAPTER 1 -->
+  <section class="card" id="ch1">
+    <div class="ch-tag">Chapter 01 • अध्याय 01</div>
+    <h2>
+      <span class="en-text">The Axiom of Irreversibility</span>
+      <span class="hi-text" style="border:none;padding:0;">अपूरणीयता का अटल सिद्धांत</span>
+    </h2>
+    <p class="en-text">Every human being is not merely a biological organism, but an entire universe of memories, unfulfilled dreams, relationships, and future possibilities. When a person takes another human life outside the strict, narrowly defined bounds of immediate self-defense, they commit an act of absolute finality. Property can be rebuilt, reputations can be restored, and mistakes in courts can be appealed—but death permits no reversal.</p>
+    <p class="hi-text">प्रत्येक मनुष्य केवल एक जैविक शरीर नहीं है, बल्कि यादों, अधूरे सपनों, रिश्तों और अनंत संभावनाओं का एक संपूर्ण ब्रह्मांड है। जब कोई व्यक्ति आत्मरक्षा की अत्यंत सीमित परिधि से बाहर जाकर किसी दूसरे का जीवन छीनता है, तो वह एक ऐसा कृत्य करता है जिसे कभी सुधारा नहीं जा सकता। संपत्ति दोबारा बनाई जा सकती है, सम्मान वापस पाया जा सकता है, और अदालती भूलों पर अपील की जा सकती है—लेकिन मृत्यु के बाद वापसी का कोई मार्ग नहीं बचता।</p>
+    <blockquote>
+      <span class="en-text">"To destroy a single human life is to extinguish an entire world of consciousness that can never be recreated."</span>
+      <span class="hi-text" style="border:none;padding:0;">"एक भी मानव जीवन को नष्ट करना चेतना की एक पूरी दुनिया को बुझा देना है, जिसे फिर कभी रचा नहीं जा सकता।"</span>
+    </blockquote>
+  </section>
+
+  <!-- CHAPTER 2 -->
+  <section class="card" id="ch2">
+    <div class="ch-tag">Chapter 02 • अध्याय 02</div>
+    <h2>
+      <span class="en-text">Vengeance vs. Constitutional Justice</span>
+      <span class="hi-text" style="border:none;padding:0;">प्रतिशोध बनाम संवैधानिक न्याय</span>
+    </h2>
+    <p class="en-text">History teaches us that whenever individuals appoint themselves as judge, jury, and executioner, civilization collapses into blood feuds. Vengeance is driven by anger, ego, and blind emotion; it demands pain to satisfy pride. Justice, by contrast, is governed by reason, evidence, and the rule of law. Under <strong>Article 21 of the Indian Constitution</strong>, no person can be deprived of life or personal liberty except according to procedure established by law.</p>
+    <p class="hi-text">इतिहास गवाह है कि जब भी व्यक्ति स्वयं को न्यायाधीश, जूरी और जल्लाद घोषित कर लेता है, तो सभ्यता प्रतिशोध की आग में जलने लगती है। प्रतिशोध क्रोध, अहंकार और अंधी भावनाओं से जन्म लेता है; यह अपने अहं की तुष्टि के लिए पीड़ा की मांग करता है। इसके विपरीत, न्याय तर्क, प्रमाण और कानून के शासन से चलता है। <strong>भारतीय संविधान के अनुच्छेद 21</strong> के अंतर्गत, किसी भी व्यक्ति को विधि द्वारा स्थापित प्रक्रिया के अतिरिक्त उसके जीवन या दैहिक स्वतंत्रता से वंचित नहीं किया जा सकता।</p>
+  </section>
+
+  <!-- CHAPTER 3 -->
+  <section class="card" id="ch3">
+    <div class="ch-tag">Chapter 03 • अध्याय 03</div>
+    <h2>
+      <span class="en-text">The Illusion of "Noble" Murder & The Slippery Slope</span>
+      <span class="hi-text" style="border:none;padding:0;">"नेक" हत्या का भ्रम और नैतिक पतन</span>
+    </h2>
+    <p class="en-text">Throughout history, perpetrators have tried to dress murder in noble clothing—calling it "honor," "ideology," "mob justice," or "retribution." Yet the moment society validates one murder as morally acceptable, every faction invents its own justification. Morality cannot survive selective exceptions; either human life is inviolable, or no one is truly safe.</p>
+    <p class="hi-text">इतिहास भर में अपराधियों ने हत्या को "सम्मान", "विचारधारा", "भीड़ का न्याय" या "बदले" जैसे भारी-भरकम शब्दों का चोला पहनाने की कोशिश की है। लेकिन जिस क्षण समाज एक भी हत्या को नैतिक रूप से सही ठहराता है, हर समूह अपने लिए एक नया बहाना गढ़ लेता है। नैतिकता चुनिंदा अपवादों के सहारे जीवित नहीं रह सकती; या तो मानव जीवन अलंघनीय है, या फिर कोई भी सुरक्षित नहीं है।</p>
+  </section>
+
+  <!-- SHER-O-SHAYARI & NAZM SANCTUARY -->
+  <section class="card" id="shayari">
+    <div class="ch-tag">Literary Sanctuary • शेर-ओ-शायरी और नज़्म</div>
+    <h2>
+      <span class="en-text">Poetry of Conscience & Humanity</span>
+      <span class="hi-text" style="border:none;padding:0;">ज़मीर और इंसानियत की शायरी</span>
+    </h2>
+
+    <div class="sher-card">
+      <div class="sher-deva">क़त्ल करके किसी का ये न समझना कि फ़तह पाई है,<br>तूने अपने ही ज़मीर की कब्र अपने हाथों सजाई है।</div>
+      <div class="sher-roman">Qatl karke kisi ka ye na samajhna ki fatah paayi hai,<br>Tune apne hi zameer ki qabr apne haathon sajaayi hai.</div>
+      <div class="sher-en">Never mistake taking a life for victory; with your own hands, you have dug the grave of your own conscience.</div>
     </div>
 
-    <!-- Floating Selection Toolbar (Highlight-to-Ask AI or Listen) -->
-    <div id="selectionToolbar" class="fixed hidden z-50 surface-card border border-themed shadow-2xl rounded-full px-3 py-1.5 flex flex-wrap items-center gap-1.5 backdrop-blur-md transition-all duration-150 no-print">
-        <button onclick="askAiAboutSelection('explain')" class="text-xs font-medium px-2.5 py-1 rounded-full bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1.5 transition">
-            <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
-            <span class="lang-en">Deep-Dive</span><span class="lang-hi">गहन विश्लेषण</span>
-        </button>
-        <button onclick="askAiAboutSelection('simplify')" class="text-xs font-medium px-2.5 py-1 rounded-full surface-secondary hover:opacity-80 flex items-center gap-1 transition">
-            <i class="fa-solid fa-feather text-[10px] accent-text"></i>
-            <span class="lang-en">Simplify</span><span class="lang-hi">सरल अर्थ</span>
-        </button>
-        <button onclick="speakSelectedText()" class="text-xs font-medium px-2.5 py-1 rounded-full surface-secondary hover:opacity-80 flex items-center gap-1 transition" title="Listen / सुनें">
-            <i class="fa-solid fa-volume-high text-[10px] accent-text"></i>
-            <span class="lang-en">Listen</span><span class="lang-hi">सुनें</span>
-        </button>
+    <div class="sher-card">
+      <div class="sher-deva">लहू बहा के किसी का सुकूँ नहीं मिलता,<br>ज़मीं पे बो के नफ़रत को जुनूँ नहीं मिलता।<br>हर एक साँस में बसती है कायनात पूरी,<br>मिटा के जान किसी की क़ानूँ नहीं मिलता।</div>
+      <div class="sher-roman">Lahoo baha ke kisi ka sukoon nahi milta,<br>Zameen pe bo ke nafrat ko junoon nahi milta.<br>Har ek saans mein basti hai kaaynaat poori,<br>Mita ke jaan kisi ki qanoon nahi milta.</div>
+      <div class="sher-en">Spilling blood never brings peace; every breath holds an entire universe, and destroying a life is never justice.</div>
     </div>
 
-    <!-- Sticky Editorial Header -->
-    <header class="sticky top-0 z-40 backdrop-blur-xl border-b border-themed transition-colors no-print" style="background-color: color-mix(in srgb, var(--bg-primary) 88%, transparent);">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
-            <!-- Left: Brand & Mobile Chapter Drawer -->
-            <div class="flex items-center gap-2.5">
-                <button onclick="toggleMobileDrawer()" class="lg:hidden p-2.5 rounded-xl surface-secondary border border-themed hover:opacity-80 transition" aria-label="Chapters">
-                    <i class="fa-solid fa-bars-staggered text-sm"></i>
-                </button>
-                <a href="#" class="flex items-center gap-2.5">
-                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-orange-700 flex items-center justify-center text-white font-display font-bold text-lg shadow-md">Æ</span>
-                    <div class="hidden xl:block">
-                        <span class="font-display font-bold text-base tracking-wide block leading-none">ETHOS & LAW · न्याय-विमर्श</span>
-                        <span class="text-[10px] uppercase tracking-[0.18em] text-themed-muted block mt-0.5">Bilingual Monograph</span>
-                    </div>
-                </a>
-            </div>
+    <div style="text-align:center; margin-top:12px;">
+      <button onclick="generateNewSher()">✨ नया शेर पढ़ें / Generate New Sher</button>
+    </div>
+    <div id="dynamic-sher" style="margin-top:14px;"></div>
+  </section>
 
-            <!-- Prominent Bilingual Switcher (English | हिंदी | Both) -->
-            <div class="flex items-center surface-secondary border border-themed rounded-full p-1 gap-0.5 shadow-inner" role="group" aria-label="Language Switcher">
-                <button onclick="setLanguage('en')" id="langBtnEn" class="px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold bg-amber-600 text-white transition">
-                    English
-                </button>
-                <button onclick="setLanguage('hi')" id="langBtnHi" class="px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold text-themed-secondary hover:opacity-85 transition font-hindi">
-                    हिंदी
-                </button>
-                <button onclick="setLanguage('bi')" id="langBtnBi" class="px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold text-themed-secondary hover:opacity-85 transition" title="Bilingual Side-by-Side / द्वैभाषिक">
-                    <span class="hidden sm:inline">Bilingual</span><span class="sm:hidden">द्वै</span>
-                </button>
-            </div>
+  <!-- INTERACTIVE ETHICAL CASE EXPLORER -->
+  <section class="card" id="cases">
+    <div class="ch-tag">Case Studies • नैतिक और कानूनी विश्लेषण</div>
+    <h2>
+      <span class="en-text">Why Every Excuse Fails</span>
+      <span class="hi-text" style="border:none;padding:0;">हर बहाना क्यों विफल होता है</span>
+    </h2>
+    <div class="case-tabs">
+      <button onclick="showCase(0)" class="active" id="ctab-0">1. Mob Vigilantism (भीड़ तंत्र)</button>
+      <button onclick="showCase(1)" id="ctab-1">2. Revenge (प्रतिशोध)</button>
+      <button onclick="showCase(2)" id="ctab-2">3. False Honor (झूठी शान)</button>
+      <button onclick="showCase(3)" id="ctab-3">4. Delayed Courts (देरी से न्याय)</button>
+    </div>
+    <div class="case-box" id="case-display"></div>
+  </section>
 
-            <!-- Right: Audio, Typography & AI Companion -->
-            <div class="flex items-center gap-1.5 sm:gap-2">
-                <!-- TTS & Ambient -->
-                <div class="hidden md:flex items-center surface-secondary border border-themed rounded-full px-2 py-1 gap-1">
-                    <button onclick="toggleArticleSpeech()" class="flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-medium hover:bg-amber-500/15 transition" title="Read Aloud / पाठ सुनें">
-                        <i id="ttsIcon" class="fa-solid fa-play accent-text"></i>
-                        <span id="ttsLabel">Narrate</span>
-                    </button>
-                    <span class="h-3.5 w-[1px] bg-gray-500/25"></span>
-                    <button onclick="toggleAmbientAudio()" class="flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-medium hover:bg-amber-500/15 transition" title="Ambient Focus Rain">
-                        <i id="ambientIcon" class="fa-solid fa-headphones text-themed-muted"></i>
-                    </button>
-                </div>
+  <!-- AI ETHICS & LAW COMPANION -->
+  <section class="ai-box" id="ai-companion">
+    <div class="ch-tag">Interactive AI Ethics & Law Assistant • AI संवाद</div>
+    <h2>
+      <span class="en-text">Ask the AI Ethics & Constitutional Mentor</span>
+      <span class="hi-text" style="border:none;padding:0;">AI नीतिशास्त्र और संविधान मार्गदर्शक से पूछें</span>
+    </h2>
+    <p style="font-size:0.92rem; color:var(--muted);">
+      <span class="en-text">Tap a question below or type your own ethical/legal question in English or Hindi:</span>
+      <span class="hi-text" style="border:none;padding:0;">नीचे दिए गए प्रश्न चुनें या हिंदी/English में अपना सवाल लिखें:</span>
+    </p>
+    <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+      <button onclick="quickAsk('What is the difference between self-defense and murder?')">Self-Defense vs Murder?</button>
+      <button onclick="quickAsk('अनुच्छेद 21 जीवन के अधिकार के बारे में क्या कहता है?')">Article 21 क्या है?</button>
+      <button onclick="quickAsk('Why is mob lynching a threat to democracy?')">Mob Lynching & Law</button>
+      <button onclick="quickAsk('Give me a short speech summary on why murder is never justified.')">2-Min Speech Summary</button>
+    </div>
+    <div class="chat-log" id="chat-log">
+      <div class="msg ai">
+        <strong>AI Mentor:</strong> Welcome! Ask me anything about ethics, Article 21, restorative justice, or why taking a human life can never be justified. / स्वागत है! आप नीतिशास्त्र, अनुच्छेद 21 या न्याय पर कोई भी प्रश्न पूछ सकते हैं।
+      </div>
+    </div>
+    <div class="input-row">
+      <input type="text" id="ai-input" placeholder="Type your question in English or हिंदी..." onkeydown="if(event.key==='Enter') sendChat()">
+      <button onclick="sendChat()" style="background:var(--accent); color:#fff;">Send / भेजें</button>
+    </div>
+  </section>
 
-                <!-- Typography & Theme Popover -->
-                <div class="relative">
-                    <button onclick="toggleTypoMenu()" class="p-2.5 rounded-xl surface-secondary border border-themed hover:opacity-80 transition text-xs font-semibold" title="Theme & Font Settings">
-                        Aa
-                    </button>
-                    <div id="typoMenu" class="hidden absolute right-0 mt-2 w-72 surface-card border border-themed rounded-2xl shadow-2xl p-4 z-50 space-y-4">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-semibold uppercase tracking-wider text-themed-muted">Reading Suite / पठन सेटिंग</span>
-                            <button onclick="toggleTypoMenu()" class="text-themed-muted hover:text-amber-500"><i class="fa-solid fa-xmark"></i></button>
-                        </div>
-                        <div>
-                            <label class="text-xs text-themed-secondary block mb-1.5">Paper Theme / थीम</label>
-                            <div class="grid grid-cols-3 gap-1.5">
-                                <button onclick="setTheme('dark')" class="py-1.5 px-2 rounded-lg border border-themed text-xs font-medium bg-[#0b0c10] text-gray-200">Obsidian</button>
-                                <button onclick="setTheme('sepia')" class="py-1.5 px-2 rounded-lg border border-themed text-xs font-medium bg-[#f6efe2] text-[#2a2117]">Sepia</button>
-                                <button onclick="setTheme('light')" class="py-1.5 px-2 rounded-lg border border-themed text-xs font-medium bg-[#fafafa] text-gray-900">Daylight</button>
-                            </div>
-                        </div>
-                        <div>
-                            <label class="text-xs text-themed-secondary block mb-1.5">Typeface / फ़ॉन्ट</label>
-                            <div class="grid grid-cols-2 gap-1.5">
-                                <button id="fontSerifBtn" onclick="setFontFamily('serif')" class="py-1.5 px-3 rounded-lg border border-amber-500/60 accent-bg-soft accent-text text-xs font-serif font-semibold">Editorial Serif</button>
-                                <button id="fontSansBtn" onclick="setFontFamily('sans')" class="py-1.5 px-3 rounded-lg border border-themed text-xs font-sans">Modern Sans</button>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-xs text-themed-secondary mb-1.5">
-                                <span>Text Size / आकार</span>
-                                <span id="fontSizeLabel" class="font-mono">100%</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <button onclick="changeFontSize(-1)" class="flex-1 py-1.5 rounded-lg surface-secondary border border-themed text-xs font-bold hover:border-amber-500/50">A−</button>
-                                <button onclick="resetFontSize()" class="px-3 py-1.5 rounded-lg surface-secondary border border-themed text-xs text-themed-muted">Reset</button>
-                                <button onclick="changeFontSize(1)" class="flex-1 py-1.5 rounded-lg surface-secondary border border-themed text-xs font-bold hover:border-amber-500/50">A+</button>
-                            </div>
-                        </div>
-                        <div>
-                            <label class="text-xs text-themed-secondary block mb-1.5">Line Height / पंक्ति अंतराल</label>
-                            <div class="grid grid-cols-3 gap-1.5">
-                                <button onclick="setLineHeight(1.65)" class="py-1 rounded-lg surface-secondary border border-themed text-xs">Compact</button>
-                                <button onclick="setLineHeight(1.9)" class="py-1 rounded-lg surface-secondary border border-amber-500/50 text-xs">Balanced</button>
-                                <button onclick="setLineHeight(2.2)" class="py-1 rounded-lg surface-secondary border border-themed text-xs">Airy</button>
-                            </div>
-                        </div>
-                        <div class="pt-2 border-t border-themed flex items-center justify-between md:hidden">
-                            <button onclick="toggleArticleSpeech()" class="px-3 py-1.5 rounded-lg surface-secondary border border-themed text-xs flex items-center gap-1.5">
-                                <i class="fa-solid fa-volume-high accent-text"></i> Narrate / सुनें
-                            </button>
-                            <button onclick="toggleAmbientAudio()" class="px-3 py-1.5 rounded-lg surface-secondary border border-themed text-xs flex items-center gap-1.5">
-                                <i class="fa-solid fa-cloud-rain accent-text"></i> Focus Rain
-                            </button>
-                        </div>
-                    </div>
-                </div>
+  <!-- INTERACTIVE KNOWLEDGE QUIZ -->
+  <section class="card" id="quiz">
+    <div class="ch-tag">Self-Assessment • ज्ञान परीक्षण</div>
+    <h2>Test Your Understanding / अपनी समझ जांचें</h2>
+    <div id="quiz-container"></div>
+  </section>
+</main>
 
-                <!-- AI Companion Trigger -->
-                <button onclick="toggleAiDrawer()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white text-xs font-semibold shadow-lg shadow-amber-900/25 transition">
-                    <i class="fa-solid fa-sparkles ai-pulse"></i>
-                    <span class="hidden sm:inline lang-en">AI Companion</span>
-                    <span class="hidden sm:inline lang-hi font-hindi">AI संवाद</span>
-                </button>
-            </div>
-        </div>
-    </header>
+<!-- Audio Reader Bar -->
+<div class="audio-bar">
+  <button onclick="speakArticle()">🔊 Listen / सुनें</button>
+  <button onclick="stopSpeech()">⏹ Stop</button>
+</div>
 
-    <!-- ========================================================================= -->
-    <!-- HERO SECTION WITH EDITORIAL ARTWORK & BILINGUAL HEADLINES -->
-    <!-- ========================================================================= -->
-    <section class="relative overflow-hidden border-b border-themed pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6">
-        <div class="absolute inset-0 pointer-events-none">
-            <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1800&q=80"
-                 onerror="this.style.display='none'"
-                 alt="Classical architecture of justice"
-                 class="w-full h-full object-cover opacity-[0.09] mix-blend-luminosity">
-            <div class="absolute inset-0" style="background: radial-gradient(circle at 50% 10%, rgba(217, 119, 6, 0.22), transparent 68%);"></div>
-        </div>
+<script>
+  // 1. Scroll Progress Bar
+  window.addEventListener('scroll', () => {
+    const winScroll = document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    document.getElementById('progress').style.width = (winScroll / height * 100) + '%';
+  });
 
-        <div class="max-w-5xl mx-auto relative z-10">
-            <div class="text-center max-w-4xl mx-auto">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full accent-bg-soft border border-amber-500/30 text-xs font-medium accent-text mb-6">
-                    <i class="fa-solid fa-scale-balanced"></i>
-                    <span class="lang-en">LONG-FORM TREATISE IN MORAL PHILOSOPHY, CONSTITUTIONAL LAW & POETRY</span>
-                    <span class="lang-hi font-hindi">नैतिक दर्शन, संवैधानिक विधि, मानवाधिकार और काव्य का गहन विमर्श</span>
-                </div>
+  // 2. Language Switcher
+  function setLang(mode) {
+    document.body.classList.remove('lang-en', 'lang-hi', 'lang-bi');
+    document.body.classList.add('lang-' + mode);
+    ['en', 'hi', 'bi'].forEach(m => document.getElementById('btn-' + m).classList.remove('active'));
+    document.getElementById('btn-' + mode).classList.add('active');
+  }
 
-                <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-[4rem] leading-[1.12] tracking-tight mb-5">
-                    <span class="lang-en block">Murder Can’t Be Justified</span>
-                    <span class="lang-hi font-hindi block leading-[1.22]">हत्या को कभी जायज़ नहीं ठहराया जा सकता</span>
-                </h1>
+  // 3. Theme & Font Controls
+  function setTheme(theme) {
+    document.body.classList.remove('theme-sepia', 'theme-light');
+    if (theme === 'sepia') document.body.classList.add('theme-sepia');
+    if (theme === 'light') document.body.classList.add('theme-light');
+  }
+  let currentFont = 18;
+  function changeFont(delta) {
+    currentFont = Math.min(24, Math.max(14, currentFont + delta));
+    document.documentElement.style.setProperty('--font-size', currentFont + 'px');
+  }
 
-                <p class="font-serif italic text-lg sm:text-2xl text-themed-secondary max-w-3xl mx-auto leading-relaxed mb-8">
-                    <span class="lang-en block">The Sanctity of Life, Ethics, Law & The Architecture of Justice</span>
-                    <span class="lang-hi font-hindi not-italic block mt-1">जीवन की पवित्रता, नैतिक दर्शन, संवैधानिक कानून और न्याय की स्थापत्य कला</span>
-                </p>
+  // 4. Dynamic Sher Generator
+  const extraShers = [
+    {
+      deva: "ताक़त के नशे में जो इंसानियत भुला देते हैं,\nवो ख़ुद अपने मुस्तक़बिल के चिराग़ बुझा देते हैं।",
+      roman: "Taaqat ke nashe mein jo insaniyat bhula dete hain,\nWo khud apne mustaqbil ke chiraagh bujha dete hain.",
+      en: "Those who forget humanity in the intoxication of power extinguish the lamps of their own future."
+    },
+    {
+      deva: "इंसाफ़ की तराज़ू में नफ़रत नहीं तौली जाती,\nक़ातिल की किसी दलील से इंसानियत नहीं बोली जाती।",
+      roman: "Insaaf ki taraazu mein nafrat nahi tauli jaati,\nQaatil ki kisi daleel se insaniyat nahi boli jaati.",
+      en: "Hatred is never weighed on the scales of justice; no argument of a killer ever speaks the language of humanity."
+    },
+    {
+      deva: "ज़िंदगी अमानत है ख़ुदा की, इसे छीनने का हक़ किसी को नहीं,\nजो मिटा दे हस्ती किसी की, वो इंसान कहलाने के क़ाबिल नहीं।",
+      roman: "Zindagi amaanat hai Khuda ki, ise chheenne ka haq kisi ko nahi,\nJo mita de hasti kisi ki, wo insaan kehlaane ke qaabil nahi.",
+      en: "Life is a sacred trust; no one holds the right to snatch it away."
+    }
+  ];
+  let sherIdx = 0;
+  function generateNewSher() {
+    const s = extraShers[sherIdx % extraShers.length];
+    sherIdx++;
+    document.getElementById('dynamic-sher').innerHTML = `
+      <div class="sher-card">
+        <div class="sher-deva">${s.deva.replace(/\n/g, '<br>')}</div>
+        <div class="sher-roman">${s.roman.replace(/\n/g, '<br>')}</div>
+        <div class="sher-en">${s.en}</div>
+      </div>`;
+  }
 
-                <!-- Metadata Badges -->
-                <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs text-themed-muted font-mono mb-8">
-                    <span class="flex items-center gap-1.5 px-3 py-1.5 rounded-full surface-secondary border border-themed">
-                        <i class="fa-regular fa-clock accent-text"></i>
-                        <span id="readTimeDisplay">~20 Min Read</span>
-                    </span>
-                    <span class="flex items-center gap-1.5 px-3 py-1.5 rounded-full surface-secondary bord
+  // 5. Case Studies Data
+  const cases = [
+    {
+      title: "Mob Vigilantism vs. Rule of Law (भीड़ तंत्र बनाम कानून का शासन)",
+      en: "A crowd acting on rumors has no mechanism to verify facts. Countless innocent people have died due to false accusations. True justice requires cr
