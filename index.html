@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Murder Can't Be Justified | हत्या को कभी जायज़ नहीं ठहराया जा सकता</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Playfair Display"', '"Cormorant Garamond"', '"Tiro Devanagari Hindi"', 'Georgia', 'serif'],
+                        serif: ['"Lora"', '"Noto Serif Devanagari"', 'Georgia', 'serif'],
+                        hindi: ['"Noto Serif Devanagari"', '"Tiro Devanagari Hindi"', 'serif'],
+                        sans: ['"Inter"', '"Noto Serif Devanagari"', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg-primary: #0b0c10;
+            --bg-secondary: #13151c;
+            --bg-card: #191c26;
+            --text-primary: #eef0f4;
+            --text-secondary: #a3aab9;
+            --text-muted: #6c7382;
+            --accent: #d97706;
+            --accent-light: #f59e0b;
+            --accent-soft: rgba(217, 119, 6, 0.14);
+            --border-color: rgba(255, 255, 255, 0.09);
+            --article-size: 1.15rem;
+            --article-leading: 1.9;
+            --article-font: 'Lora', 'Noto Serif Devanagari', Georgia, serif;
+        }
+
+        [data-theme="sepia"] {
+            --bg-primary: #f6efe2;
+            --bg-secondary: #ede2cf;
+            --bg-card: #e5d7be;
+            --text-primary: #2a2117;
+            --text-secondary: #564736;
+            --text-muted: #82705a;
+            --accent: #9a3412;
+            --accent-light: #c2410c;
+            --accent-soft: rgba(154, 52, 18, 0.12);
+            --border-color: rgba(42, 33, 23, 0.13);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #fafafa;
+            --bg-secondary: #f1f3f5;
+            --bg-card: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #9ca3af;
+            --accent: #b45309;
+            --accent-light: #d97706;
+            --accent-soft: rgba(180, 83, 9, 0.1);
+            --border-color: rgba(17, 24, 39, 0.1);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+        }
+
+        .surface-secondary { background-color: var(--bg-secondary); border-color: var(--border-color); }
+        .surface-card { background-color: var(--bg-card); border-color: var(--border-color); }
+        .text-themed-secondary { color: var(--text-secondary); }
+        .text-themed-muted { color: var(--text-muted); }
+        .border-themed { border-color: var(--border-color); }
+        .accent-text { color: var(--accent); }
+        .accent-bg-soft { background-color: var(--accent-soft); }
+
+        .article-body {
+            font-family: var(--article-font);
+            font-size: var(--article-size);
+            line-height: var(--article-leading);
+        }
+
+        .article-body p { margin-bottom: 1.55em; }
+
+        .drop-cap::first-letter {
+            float: left;
+            font-family: 'Playfair Display', 'Tiro Devanagari Hindi', Georgia, serif;
+            font-size: 4.1rem;
+            line-height: 0.85;
+            padding-top: 0.1rem;
+            padding-right: 0.75rem;
+            padding-bottom: 0.1rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        /* Language Display States */
+        body[data-lang="en"] .lang-hi { display: none !important; }
+        body[data-lang="hi"] .lang-en { display: none !important; }
+        body[data-lang="bi"] .lang-en,
+        body[data-lang="bi"] .lang-hi { display: block; }
+        body[data-lang="bi"] span.lang-en,
+        body[data-lang="bi"] span.lang-hi { display: inline; }
+
+        body[data-lang="bi"] .bilingual-pair .lang-hi {
+            margin-top: 0.65rem;
+            padding-left: 0.9rem;
+            border-left: 2px solid rgba(217, 119, 6, 0.45);
+            color: var(--text-secondary);
+            font-size: 0.96em;
+        }
+
+        .editorial-figure {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            border: 1px solid var(--border-color);
+            background: linear-gradient(145deg, #161923, #0e1016);
+        }
+
+        .editorial-figure img {
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .editorial-figure:hover img {
+            transform: scale(1.03);
+        }
+
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.3); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, 0.5); }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        .ai-pulse { animation: pulseGlow 2.4s infinite ease-in-out; }
+
+        @keyframes slowFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .float-slow { animation: slowFloat 6s ease-in-out infinite; }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200" data-theme="dark" data-lang="en">
+
+    <!-- Top Reading Progress Bar -->
+    <div class="fixed top-0 left-0 right-0 h-1 z-50 bg-transparent no-print">
+        <div id="readingProgress" class="h-full bg-gradient-to-r from-amber-600 via-amber-500 to-orange-400 transition-all duration-150" style="width: 0%;"></div>
+    </div>
+
+    <!-- Floating Selection Toolbar (Highlight-to-Ask AI or Listen) -->
+    <div id="selectionToolbar" class="fixed hidden z-50 surface-card border border-themed shadow-2xl rounded-full px-3 py-1.5 flex flex-wrap items-center gap-1.5 backdrop-blur-md transition-all duration-150 no-print">
+        <button onclick="askAiAboutSelection('explain')" class="text-xs font-medium px-2.5 py-1 rounded-full bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
+            <span class="lang-en">Deep-Dive</span><span class="lang-hi">गहन विश्लेषण</span>
+        </button>
+        <button onclick="askAiAboutSelection('simplify')" class="text-xs font-medium px-2.5 py-1 rounded-full surface-secondary hover:opacity-80 flex items-center gap-1 transition">
+            <i class="fa-solid fa-feather text-[10px] accent-text"></i>
+            <span class="lang-en">Simplify</span><span class="lang-hi">सरल अर्थ</span>
+        </button>
+        <button onclick="speakSelectedText()" class="text-xs font-medium px-2.5 py-1 rounded-full surface-secondary hover:opacity-80 flex items-center gap-1 transition" title="Listen / सुनें">
+            <i class="fa-solid fa-volume-high text-[10px] accent-text"></i>
+            <span class="lang-en">Listen</span><span class="lang-hi">सुनें</span>
+        </button>
+    </div>
+
+    <!-- Sticky Editorial Header -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl border-b border-themed transition-colors no-print" style="background-color: color-mix(in srgb, var(--bg-primary) 88%, transparent);">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <!-- Left: Brand & Mobile Chapter Drawer -->
+            <div class="flex items-center gap-2.5">
+                <button onclick="toggleMobileDrawer()" class="lg:hidden p-2.5 rounded-xl surface-secondary border border-themed hover:opacity-80 transition" aria-label="Chapters">
+                    <i class="fa-solid fa-bars-staggered text-sm"></i>
+                </button>
+                <a href="#" class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-orange-700 flex items-center justify-center text-white font-display font-bold text-lg shadow-md">Æ</span>
+                    <div class="hidden xl:block">
+                        <span class="font-display font-bold text-base tracking-wide block leading-none">ETHOS & LAW · न्याय-विमर्श</span>
+                        <span class="text-[10px] uppercase tracking-[0.18em] text-themed-muted block mt-0.5">Bilingual Monograph</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Prominent Bilingual Switcher (English | हिंदी | Both) -->
+            <div class="flex items-center surface-secondary border border-themed rounded-full p-1 gap-0.5 shadow-inner" role="group" aria-label="Language Switcher">
+                <button onclick="setLanguage('en')" id="langBtnEn" class="px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold bg-amber-600 text-white transition">
+                    English
+                </button>
+                <button onclick="setLanguage('hi')" id="langBtnHi" class="px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold text-themed-secondary hover:opacity-85 transition font-hindi">
+                    हिंदी
+                </button>
+                <button onclick="setLanguage('bi')" id="langBtnBi" class="px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold text-themed-secondary hover:opacity-85 transition" title="Bilingual Side-by-Side / द्वैभाषिक">
+                    <span class="hidden sm:inline">Bilingual</span><span class="sm:hidden">द्वै</span>
+                </button>
+            </div>
+
+            <!-- Right: Audio, Typography & AI Companion -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- TTS & Ambient -->
+                <div class="hidden md:flex items-center surface-secondary border border-themed rounded-full px-2 py-1 gap-1">
+                    <button onclick="toggleArticleSpeech()" class="flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-medium hover:bg-amber-500/15 transition" title="Read Aloud / पाठ सुनें">
+                        <i id="ttsIcon" class="fa-solid fa-play accent-text"></i>
+                        <span id="ttsLabel">Narrate</span>
+                    </button>
+                    <span class="h-3.5 w-[1px] bg-gray-500/25"></span>
+                    <button onclick="toggleAmbientAudio()" class="flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-medium hover:bg-amber-500/15 transition" title="Ambient Focus Rain">
+                        <i id="ambientIcon" class="fa-solid fa-headphones text-themed-muted"></i>
+                    </button>
+                </div>
+
+                <!-- Typography & Theme Popover -->
+                <div class="relative">
+                    <button onclick="toggleTypoMenu()" class="p-2.5 rounded-xl surface-secondary border border-themed hover:opacity-80 transition text-xs font-semibold" title="Theme & Font Settings">
+                        Aa
+                    </button>
+                    <div id="typoMenu" class="hidden absolute right-0 mt-2 w-72 surface-card border border-themed rounded-2xl shadow-2xl p-4 z-50 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-themed-muted">Reading Suite / पठन सेटिंग</span>
+                            <button onclick="toggleTypoMenu()" class="text-themed-muted hover:text-amber-500"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        <div>
+                            <label class="text-xs text-themed-secondary block mb-1.5">Paper Theme / थीम</label>
+                            <div class="grid grid-cols-3 gap-1.5">
+                                <button onclick="setTheme('dark')" class="py-1.5 px-2 rounded-lg border border-themed text-xs font-medium bg-[#0b0c10] text-gray-200">Obsidian</button>
+                                <button onclick="setTheme('sepia')" class="py-1.5 px-2 rounded-lg border border-themed text-xs font-medium bg-[#f6efe2] text-[#2a2117]">Sepia</button>
+                                <button onclick="setTheme('light')" class="py-1.5 px-2 rounded-lg border border-themed text-xs font-medium bg-[#fafafa] text-gray-900">Daylight</button>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-xs text-themed-secondary block mb-1.5">Typeface / फ़ॉन्ट</label>
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <button id="fontSerifBtn" onclick="setFontFamily('serif')" class="py-1.5 px-3 rounded-lg border border-amber-500/60 accent-bg-soft accent-text text-xs font-serif font-semibold">Editorial Serif</button>
+                                <button id="fontSansBtn" onclick="setFontFamily('sans')" class="py-1.5 px-3 rounded-lg border border-themed text-xs font-sans">Modern Sans</button>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs text-themed-secondary mb-1.5">
+                                <span>Text Size / आकार</span>
+                                <span id="fontSizeLabel" class="font-mono">100%</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="changeFontSize(-1)" class="flex-1 py-1.5 rounded-lg surface-secondary border border-themed text-xs font-bold hover:border-amber-500/50">A−</button>
+                                <button onclick="resetFontSize()" class="px-3 py-1.5 rounded-lg surface-secondary border border-themed text-xs text-themed-muted">Reset</button>
+                                <button onclick="changeFontSize(1)" class="flex-1 py-1.5 rounded-lg surface-secondary border border-themed text-xs font-bold hover:border-amber-500/50">A+</button>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-xs text-themed-secondary block mb-1.5">Line Height / पंक्ति अंतराल</label>
+                            <div class="grid grid-cols-3 gap-1.5">
+                                <button onclick="setLineHeight(1.65)" class="py-1 rounded-lg surface-secondary border border-themed text-xs">Compact</button>
+                                <button onclick="setLineHeight(1.9)" class="py-1 rounded-lg surface-secondary border border-amber-500/50 text-xs">Balanced</button>
+                                <button onclick="setLineHeight(2.2)" class="py-1 rounded-lg surface-secondary border border-themed text-xs">Airy</button>
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t border-themed flex items-center justify-between md:hidden">
+                            <button onclick="toggleArticleSpeech()" class="px-3 py-1.5 rounded-lg surface-secondary border border-themed text-xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-volume-high accent-text"></i> Narrate / सुनें
+                            </button>
+                            <button onclick="toggleAmbientAudio()" class="px-3 py-1.5 rounded-lg surface-secondary border border-themed text-xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-cloud-rain accent-text"></i> Focus Rain
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Companion Trigger -->
+                <button onclick="toggleAiDrawer()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white text-xs font-semibold shadow-lg shadow-amber-900/25 transition">
+                    <i class="fa-solid fa-sparkles ai-pulse"></i>
+                    <span class="hidden sm:inline lang-en">AI Companion</span>
+                    <span class="hidden sm:inline lang-hi font-hindi">AI संवाद</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================================= -->
+    <!-- HERO SECTION WITH EDITORIAL ARTWORK & BILINGUAL HEADLINES -->
+    <!-- ========================================================================= -->
+    <section class="relative overflow-hidden border-b border-themed pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6">
+        <div class="absolute inset-0 pointer-events-none">
+            <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1800&q=80"
+                 onerror="this.style.display='none'"
+                 alt="Classical architecture of justice"
+                 class="w-full h-full object-cover opacity-[0.09] mix-blend-luminosity">
+            <div class="absolute inset-0" style="background: radial-gradient(circle at 50% 10%, rgba(217, 119, 6, 0.22), transparent 68%);"></div>
+        </div>
+
+        <div class="max-w-5xl mx-auto relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full accent-bg-soft border border-amber-500/30 text-xs font-medium accent-text mb-6">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                    <span class="lang-en">LONG-FORM TREATISE IN MORAL PHILOSOPHY, CONSTITUTIONAL LAW & POETRY</span>
+                    <span class="lang-hi font-hindi">नैतिक दर्शन, संवैधानिक विधि, मानवाधिकार और काव्य का गहन विमर्श</span>
+                </div>
+
+                <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-[4rem] leading-[1.12] tracking-tight mb-5">
+                    <span class="lang-en block">Murder Can’t Be Justified</span>
+                    <span class="lang-hi font-hindi block leading-[1.22]">हत्या को कभी जायज़ नहीं ठहराया जा सकता</span>
+                </h1>
+
+                <p class="font-serif italic text-lg sm:text-2xl text-themed-secondary max-w-3xl mx-auto leading-relaxed mb-8">
+                    <span class="lang-en block">The Sanctity of Life, Ethics, Law & The Architecture of Justice</span>
+                    <span class="lang-hi font-hindi not-italic block mt-1">जीवन की पवित्रता, नैतिक दर्शन, संवैधानिक कानून और न्याय की स्थापत्य कला</span>
+                </p>
+
+                <!-- Metadata Badges -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs text-themed-muted font-mono mb-8">
+                    <span class="flex items-center gap-1.5 px-3 py-1.5 rounded-full surface-secondary border border-themed">
+                        <i class="fa-regular fa-clock accent-text"></i>
+                        <span id="readTimeDisplay">~20 Min Read</span>
+                    </span>
+                    <span class="flex items-center gap-1.5 px-3 py-1.5 rounded-full surface-secondary bord
